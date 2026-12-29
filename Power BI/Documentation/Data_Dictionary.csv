@@ -1,0 +1,12 @@
+Table,Column,Definition,DataType
+FactPartnerImports,Year,Calendar year of import record,Whole number
+FactPartnerImports,Partner,Reported trade partner/origin,Text
+FactPartnerImports,ImportValueUSD,Trade value converted from USD thousands to USD,Decimal
+FactPartnerImports,ImportVolumeTonnes,Quantity converted from kg to metric tonnes,Decimal
+FactPartnerImports,UnitValueUSDPerKg,"Import value divided by quantity, USD/kg",Decimal
+FactWorldImports,Year,Calendar year of world control total,Whole number
+FactWorldImports,ImportValueUSD,World control total converted to USD,Decimal
+FactWorldImports,ImportVolumeTonnes,World control total converted to tonnes,Decimal
+DimYear,Year,Unique year dimension,Whole number
+DimPartner,Partner,Unique partner dimension,Text
+DisruptionScenario,DisruptionPct,Scenario percentage values; disconnected parameter table,Whole number

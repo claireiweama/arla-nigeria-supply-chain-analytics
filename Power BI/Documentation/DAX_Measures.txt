@@ -1,0 +1,101 @@
+-- Create these measures in Power BI (Modeling > New measure).
+-- Model relationships:
+-- DimYear[Year] 1:* FactPartnerImports[Year]
+-- DimYear[Year] 1:* FactWorldImports[Year]
+-- DimPartner[Partner] 1:* FactPartnerImports[Partner]
+-- DisruptionScenario is disconnected (no relationship).
+
+Total Import Value USD =
+SUM ( FactWorldImports[ImportValueUSD] )
+
+Total Import Volume Tonnes =
+SUM ( FactWorldImports[ImportVolumeTonnes] )
+
+World Unit Value USD per Kg =
+DIVIDE ( [Total Import Value USD], [Total Import Volume Tonnes] * 1000 )
+
+Partner Import Value USD =
+SUM ( FactPartnerImports[ImportValueUSD] )
+
+Partner Import Volume Tonnes =
+SUM ( FactPartnerImports[ImportVolumeTonnes] )
+
+Partner Unit Value USD per Kg =
+DIVIDE ( [Partner Import Value USD], [Partner Import Volume Tonnes] * 1000 )
+
+Partner Share of Import Value % =
+DIVIDE ( [Partner Import Value USD], [Total Import Value USD] )
+
+Import Value Previous Year USD =
+VAR SelectedYear = MAX ( DimYear[Year] )
+RETURN
+    CALCULATE (
+        [Total Import Value USD],
+        FILTER ( ALL ( DimYear[Year] ), DimYear[Year] = SelectedYear - 1 )
+    )
+
+Import Value YoY % =
+DIVIDE (
+    [Total Import Value USD] - [Import Value Previous Year USD],
+    [Import Value Previous Year USD]
+)
+
+Import Volume Previous Year Tonnes =
+VAR SelectedYear = MAX ( DimYear[Year] )
+RETURN
+    CALCULATE (
+        [Total Import Volume Tonnes],
+        FILTER ( ALL ( DimYear[Year] ), DimYear[Year] = SelectedYear - 1 )
+    )
+
+Import Volume YoY % =
+DIVIDE (
+    [Total Import Volume Tonnes] - [Import Volume Previous Year Tonnes],
+    [Import Volume Previous Year Tonnes]
+)
+
+Top 3 Sourcing Share % =
+VAR TopThree =
+    TOPN (
+        3,
+        ALL ( DimPartner[Partner] ),
+        [Partner Import Value USD],
+        DESC
+    )
+RETURN
+    SUMX ( TopThree, [Partner Share of Import Value %] )
+
+Largest Origin Share % =
+MAXX (
+    ALL ( DimPartner[Partner] ),
+    [Partner Share of Import Value %]
+)
+
+New Zealand Import Volume Tonnes =
+CALCULATE (
+    [Partner Import Volume Tonnes],
+    REMOVEFILTERS ( DimPartner[Partner] ),
+    DimPartner[Partner] = "New Zealand"
+)
+
+New Zealand Import Value USD =
+CALCULATE (
+    [Partner Import Value USD],
+    REMOVEFILTERS ( DimPartner[Partner] ),
+    DimPartner[Partner] = "New Zealand"
+)
+
+Selected Disruption Rate =
+DIVIDE ( SELECTEDVALUE ( DisruptionScenario[DisruptionPct], 20 ), 100 )
+
+Scenario Volume Affected Tonnes =
+[New Zealand Import Volume Tonnes] * [Selected Disruption Rate]
+
+Scenario Value Exposed USD =
+[New Zealand Import Value USD] * [Selected Disruption Rate]
+
+Scenario Affected Share of Total Volume % =
+DIVIDE ( [Scenario Volume Affected Tonnes], [Total Import Volume Tonnes] )
+
+Partner Count =
+DISTINCTCOUNT ( FactPartnerImports[Partner] )

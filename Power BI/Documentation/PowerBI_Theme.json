@@ -1,0 +1,14 @@
+{
+  "name": "Arla-inspired clean analytics",
+  "dataColors": [
+    "#00529B",
+    "#5AA6D1",
+    "#79B9A5",
+    "#E5A84B",
+    "#9B8AC4",
+    "#D16B6B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#263238",
+  "tableAccent": "#00529B"
+}
