@@ -3,6 +3,8 @@
 
 An end-to-end supply chain analytics project examining Nigeria's milk powder import market, sourcing concentration, import unit values and exposure to supply disruptions. The analysis uses national trade statistics rather than confidential Arla Foods procurement records.
 
+[View the report (PDF)](Power%20BI/Arla_Nigeria_Supply_Chain_Analytics.pdf) · [Explore the dashboard previews](#dashboard-previews) · [Browse the SQL queries](SQL/Arla_Supply_Chain_SQL_Stage/arla_supply_chain_analysis.sql)
+
 ## Business objective
 
 Assess how a dairy business operating in Nigeria could use market intelligence to inform procurement diversification, cost benchmarking, contingency planning and demand and supply planning.
@@ -15,7 +17,7 @@ Assess how a dairy business operating in Nigeria could use market intelligence t
 - SQL (SQLite): annual trends, country rankings, sourcing concentration, unit values and disruption scenarios.
 - Power BI: relational model, DAX measures, interactive year filtering and scenario simulation.
 
-National totals and country-level records are maintained separately to avoid double-counting. Import unit values are calculated as import value in USD divided by quantity in kilograms. Sourcing shares use the national import value as denominator. The disruption model assumes a percentage reduction in New Zealand's recorded import volume, without immediate replacement from other sources.
+National totals and country-level records are maintained separately to avoid double-counting. Import unit values are calculated as import value in USD divided by quantity in kilograms. Sourcing shares use the national import value as denominator. The disruption model assumes a percentage reduction in Nigeria's recorded import volume from New Zealand, without immediate replacement from other sources.
 
 ## Key findings: 2025
 
@@ -33,12 +35,23 @@ National totals and country-level records are maintained separately to avoid dou
 
 The top three countries by value were New Zealand, China and Germany. New Zealand's unit value ($4.14/kg) exceeded the national weighted average ($3.63/kg), highlighting a market-level benchmarking opportunity rather than a guaranteed saving.
 
-## Dashboard
+## Dashboard previews
 
-1. Executive Overview — annual trends, national KPIs and top sourcing countries.
-2. Sourcing & Procurement — country shares and unit value comparisons.
-3. Supply Chain Risk — selectable disruption rates with estimated affected volume and share.
-4. Strategic Insights — findings and recommendations for sourcing, procurement and planning.
+The four pages below are exported from the completed Power BI report. [View the complete PDF report](Power%20BI/Arla_Nigeria_Supply_Chain_Analytics.pdf) or [download the interactive PBIX](Power%20BI/Arla_Nigeria_Supply_Chain_Analytics.pbix).
+
+### Executive Overview
+![Executive overview: national import KPIs and sourcing trends](dashboard/executive-overview.png)
+
+### Sourcing & Procurement
+![Sourcing and procurement: country shares and import unit values](dashboard/sourcing-procurement.png)
+
+### Supply Chain Risk Simulator
+![Risk simulator: hypothetical New Zealand supply disruption](dashboard/supply-chain-risk.png)
+
+*The example uses a 20% disruption rate. The centre of the doughnut shows remaining national import volume (51.38K tonnes), rather than the baseline total (57.74K tonnes).*
+
+### Strategic Insights & Recommendations
+![Strategic insights and recommendations for the 2025 market](dashboard/strategic-insights.png)
 
 ## Recommendations
 
@@ -47,17 +60,18 @@ The top three countries by value were New Zealand, China and Germany. New Zealan
 - Develop contingency agreements and assess appropriate safety stock using real lead times and demand variability.
 - Monitor volumes, prices and exchange-rate exposure separately when planning procurement.
 
-## Suggested repository contents
+## Repository contents
 
-Upload the files already created during each stage alongside this README:
-
-| File | Purpose |
+| Deliverable | Description |
 |---|---|
-| Arla_Nigeria_Supply_Chain_Analytics.pbix | Interactive Power BI report |
-| Arla_Nigeria_Supply_Chain_Analytics.pdf | Four-page static report |
-| Arla_Nigeria_Dairy_Sourcing_Analysis.xlsx | Excel analysis |
-| Arla_Supply_Chain_SQL_Stage.zip | SQLite database, queries and outputs |
-| Arla_PowerBI_Stage.zip | Model input data, measures and build documentation |
+| [Excel workbook](Excel/Arla_Nigeria_Dairy_Sourcing_Analysis.xlsx) | Data preparation and analysis |
+| [SQL queries](SQL/Arla_Supply_Chain_SQL_Stage/arla_supply_chain_analysis.sql) | Reproducible analytical queries |
+| [SQLite database](SQL/Arla_Supply_Chain_SQL_Stage/arla_supply_chain_analysis.sqlite) | Structured trade dataset |
+| [SQL outputs and documentation](SQL/Arla_Supply_Chain_SQL_Stage/) | CSV outputs and SQL workflow |
+| [Power BI dashboard](Power%20BI/Arla_Nigeria_Supply_Chain_Analytics.pbix) | Interactive report |
+| [Power BI PDF](Power%20BI/Arla_Nigeria_Supply_Chain_Analytics.pdf) | Four-page static report |
+| [Power BI source data](Power%20BI/Source_Data/) | Fact and dimension tables |
+| [Power BI documentation](Power%20BI/Documentation/) | DAX, theme, build guide and validation KPIs |
 
 Open the PBIX in Power BI Desktop on Windows. If refreshing on another computer, update the CSV source paths in Power Query to the locally extracted data files. The PDF can be viewed without Power BI.
 
@@ -68,3 +82,4 @@ This is an independent case study, not an analysis commissioned by Arla Foods. N
 ## Skills demonstrated
 
 Excel • SQL • SQLite • Power Query • Data modelling • DAX • Power BI • Procurement analytics • Supply risk analysis • Business communication
+
